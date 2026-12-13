@@ -1,0 +1,453 @@
+[
+ {
+  "slug": "og-default",
+  "title": "Acervo de TI",
+  "hook": "TI, programação, segurança e hacking ético — didático, prático e de graça.",
+  "icon": "shield",
+  "badge": "",
+  "kicker": "BLOG · MATHEUS LAIDLER",
+  "size": 84
+ },
+ {
+  "slug": "_template",
+  "title": "Título do post<br>(use &lt;b&gt; pra <b>destacar</b>)",
+  "hook": "Gancho objetivo de uma linha — a isca de clique.",
+  "icon": "bug",
+  "badge": "CATEGORIA",
+  "kicker": "ACERVO DE TI · SEÇÃO"
+ },
+ {
+  "slug": "guia-bug-bounty",
+  "title": "Bug Bounty:<br>do <b>zero ao avançado</b>",
+  "hook": "26 capítulos · 22 classes de falha · recon, exploração, report e chaining.",
+  "icon": "shield",
+  "badge": "GUIA · 26 CAPS",
+  "kicker": "ACERVO DE TI · GUIA COMPLETO"
+ },
+ {
+  "slug": "fundamentos-web-hacking",
+  "title": "Fundamentos do<br>Web Hacking",
+  "hook": "HTTP, cookies, mesma-origem e o mindset de quebrar aplicações web.",
+  "icon": "shield",
+  "badge": "FUNDAMENTOS",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "recon-discovery",
+  "title": "Recon &amp; Discovery",
+  "hook": "Quanto mais superfície você mapeia, mais bugs aparecem.",
+  "icon": "radar",
+  "badge": "RECON",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "severidade-impacto-triagem",
+  "title": "Severidade, Impacto<br>&amp; Triagem",
+  "hook": "Por que dois bugs iguais pagam valores diferentes — e como provar impacto.",
+  "icon": "doc",
+  "badge": "SEVERIDADE",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "como-escrever-report-que-paga",
+  "title": "O Report que Paga",
+  "hook": "Estrutura, prova e impacto: o report que o triador aceita sem questionar.",
+  "icon": "doc",
+  "badge": "REPORT",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "broken-access-control-idor-bola-bfla",
+  "title": "Broken Access Control",
+  "hook": "IDOR, BOLA e BFLA: quando o servidor esquece de checar quem é você.",
+  "icon": "key",
+  "badge": "ACCESS CONTROL",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "security-misconfiguration-cve-hunting",
+  "title": "Misconfiguration<br>&amp; CVE Hunting",
+  "hook": "Config errada e versão velha: o caminho mais curto pro RCE.",
+  "icon": "server",
+  "badge": "MISCONFIG · CVE",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "account-takeover",
+  "title": "Account Takeover",
+  "hook": "Reset de senha, JWT e OAuth: como assumir a conta da vítima.",
+  "icon": "lock",
+  "badge": "ATO",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "xss-html-injection",
+  "title": "XSS &amp; HTML Injection",
+  "hook": "Do alert(1) ao roubo de sessão: contextos, sinks e bypass de sanitização.",
+  "icon": "code",
+  "badge": "XSS",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "sql-injection",
+  "title": "SQL Injection",
+  "hook": "Da aspas que quebra a query à leitura do banco de dados inteiro.",
+  "icon": "db",
+  "badge": "SQLi",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "rce-command-injection-ssti",
+  "title": "RCE, Command<br>Injection &amp; SSTI",
+  "hook": "Execução de código: a coroa do bug bounty — e como provar sem causar dano.",
+  "icon": "terminal",
+  "badge": "RCE",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "ssrf",
+  "title": "SSRF",
+  "hook": "Faça o servidor bater onde você não alcança — até o metadata da cloud.",
+  "icon": "server",
+  "badge": "SSRF",
+  "kicker": "ACERVO DE TI · BUG BOUNTY",
+  "size": 92
+ },
+ {
+  "slug": "lfi-path-traversal",
+  "title": "LFI &amp; Path Traversal",
+  "hook": "Saia da pasta web e leia arquivos que ninguém deveria ver.",
+  "icon": "doc",
+  "badge": "LFI",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "crlf-request-smuggling",
+  "title": "CRLF &amp;<br>Request Smuggling",
+  "hook": "Quebra de linha e dessincronização: dois pedidos onde o servidor vê um.",
+  "icon": "code",
+  "badge": "SMUGGLING",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "open-redirect",
+  "title": "Open Redirect",
+  "hook": "Um redirect inocente que vira roubo de token e ponte pra SSRF.",
+  "icon": "redirect",
+  "badge": "OPEN REDIRECT",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "business-logic",
+  "title": "Business Logic Flaws",
+  "hook": "A falha que nenhum scanner acha: a regra de negócio quebrada.",
+  "icon": "braces",
+  "badge": "LOGIC",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "race-conditions",
+  "title": "Race Conditions",
+  "hook": "A janela de milissegundos onde você saca o mesmo saldo duas vezes.",
+  "icon": "clock",
+  "badge": "RACE CONDITION",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "denial-of-service-aplicacao",
+  "title": "Denial of Service<br>na Aplicação",
+  "hook": "Um request barato que derruba (ou faz custar caro) o servidor.",
+  "icon": "flask",
+  "badge": "DoS",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "subdomain-takeover-broken-link-hijacking",
+  "title": "Subdomain Takeover",
+  "hook": "DNS apontando pro nada: reivindique o subdomínio abandonado.",
+  "icon": "chain",
+  "badge": "TAKEOVER",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "mobile-bug-bounty",
+  "title": "Mobile Bug Bounty",
+  "hook": "APK, WebView e tráfego: caçando falhas no Android e no iOS.",
+  "icon": "phone",
+  "badge": "MOBILE",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "api-security",
+  "title": "API Security",
+  "hook": "REST e GraphQL: BOLA, mass assignment e dados expostos demais.",
+  "icon": "braces",
+  "badge": "API",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "xxe-xml-external-entity",
+  "title": "XXE — XML<br>External Entity",
+  "hook": "Faça o parser de XML ler arquivos e bater na sua isca (OOB).",
+  "icon": "xml",
+  "badge": "XXE",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "insecure-deserialization",
+  "title": "Insecure<br>Deserialization",
+  "hook": "Um objeto malicioso que vira execução de código no servidor.",
+  "icon": "braces",
+  "badge": "DESERIALIZAÇÃO",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "prototype-pollution",
+  "title": "Prototype Pollution",
+  "hook": "Polua o protótipo do JS e mude o comportamento da app inteira.",
+  "icon": "braces",
+  "badge": "PROTO POLLUTION",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "cloud-aws-misconfiguration",
+  "title": "Cloud &amp; AWS<br>Misconfiguration",
+  "hook": "Buckets, metadata e roles IAM: a nuvem mal configurada.",
+  "icon": "cloud",
+  "badge": "CLOUD · AWS",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "chaining-vulnerabilidades",
+  "title": "Chaining de<br>Vulnerabilidades",
+  "hook": "Bugs médios que, somados, viram um crítico que paga 5 dígitos.",
+  "icon": "chain",
+  "badge": "CHAINING",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "capstone-do-recon-ao-report",
+  "title": "Capstone:<br>do Recon ao Report",
+  "hook": "Uma caçada completa, do primeiro subdomínio ao report final.",
+  "icon": "shield",
+  "badge": "CAPSTONE",
+  "kicker": "ACERVO DE TI · BUG BOUNTY"
+ },
+ {
+  "slug": "terminal",
+  "title": "Terminal do Zero",
+  "hook": "Do prompt assustador ao terminal como sua principal ferramenta.",
+  "icon": "terminal",
+  "badge": "TERMINAL",
+  "kicker": "ACERVO DE TI · LINHA DE COMANDO"
+ },
+ {
+  "slug": "dominando-scripts-bash-cmd-powershell",
+  "title": "Scripts: Bash,<br>CMD &amp; PowerShell",
+  "hook": "Automatize o tédio: do zero ao script que trabalha por você.",
+  "icon": "terminal",
+  "badge": "SHELL SCRIPT",
+  "kicker": "ACERVO DE TI · PROGRAMAÇÃO"
+ },
+ {
+  "slug": "thisislegal-wargames-writeup",
+  "title": "Wargames:<br>ThisIsLegal",
+  "hook": "Resolvendo os desafios hacker do ThisIsLegal, passo a passo.",
+  "icon": "flag",
+  "badge": "WRITEUP",
+  "kicker": "ACERVO DE TI · CTF"
+ },
+ {
+  "slug": "perigos-wifi",
+  "title": "Os Perigos<br>de uma WiFi",
+  "hook": "O que um atacante enxerga quando você entra na rede aberta.",
+  "icon": "wifi",
+  "badge": "REDES · WIFI",
+  "kicker": "ACERVO DE TI · SEGURANÇA"
+ },
+ {
+  "slug": "desenvolvimento-games-unreal",
+  "title": "Criando seu<br>Game do Zero",
+  "hook": "Os primeiros passos pra criar seu jogo na Unreal Engine.",
+  "icon": "cube",
+  "badge": "GAME DEV",
+  "kicker": "ACERVO DE TI · PROGRAMAÇÃO"
+ },
+ {
+  "slug": "blender-problemas-modelagem",
+  "title": "Blender: erros que<br>travam iniciantes",
+  "hook": "Os problemas de modelagem que acabam com a cabeça — resolvidos.",
+  "icon": "cube",
+  "badge": "GAME DEV · 3D",
+  "kicker": "ACERVO DE TI · PROGRAMAÇÃO"
+ },
+ {
+  "slug": "programacao-python",
+  "title": "Guia de Python",
+  "hook": "Do zero ao prático: a linguagem mais versátil pra começar.",
+  "icon": "code",
+  "badge": "PYTHON",
+  "kicker": "ACERVO DE TI · PROGRAMAÇÃO"
+ },
+ {
+  "slug": "programacao-c",
+  "title": "Guia de C / C++",
+  "hook": "A linguagem que mostra como o computador funciona de verdade.",
+  "icon": "code",
+  "badge": "C / C++",
+  "kicker": "ACERVO DE TI · PROGRAMAÇÃO"
+ },
+ {
+  "slug": "deep-web-desmistificada",
+  "title": "Deep Web<br>Desmistificada",
+  "hook": "O que é real, o que é mito — e o que falam por aí.",
+  "icon": "globe",
+  "badge": "PRIVACIDADE",
+  "kicker": "ACERVO DE TI · SEGURANÇA"
+ },
+ {
+  "slug": "forense-computacional",
+  "title": "Forense Digital",
+  "hook": "Seguindo os rastros que todo ataque deixa pra trás.",
+  "icon": "radar",
+  "badge": "FORENSE",
+  "kicker": "ACERVO DE TI · SEGURANÇA"
+ },
+ {
+  "slug": "hackeando-wifi",
+  "title": "Invadindo WiFi<br>na Prática",
+  "hook": "Da captura do handshake ao acesso — em laboratório.",
+  "icon": "wifi",
+  "badge": "REDES · WIFI",
+  "kicker": "ACERVO DE TI · SEGURANÇA"
+ },
+ {
+  "slug": "mrrobot-writeup",
+  "title": "Mr. Robot",
+  "hook": "Writeup completo do desafio inspirado na série [TryHackMe].",
+  "icon": "flag",
+  "badge": "WRITEUP · THM",
+  "kicker": "ACERVO DE TI · CTF"
+ },
+ {
+  "slug": "modelo-osi",
+  "title": "O Modelo OSI",
+  "hook": "As 7 camadas que explicam como tudo na rede conversa.",
+  "icon": "layers",
+  "badge": "REDES",
+  "kicker": "ACERVO DE TI · REDES E SISTEMAS"
+ },
+ {
+  "slug": "dadosProtocolos",
+  "title": "Comunicação de Dados<br>&amp; Protocolos",
+  "hook": "TCP, UDP e IP: a linguagem que faz a internet funcionar.",
+  "icon": "server",
+  "badge": "REDES",
+  "kicker": "ACERVO DE TI · REDES E SISTEMAS"
+ },
+ {
+  "slug": "cyberheroes-writeup",
+  "title": "CyberHeroes",
+  "hook": "Quebrando a lógica de autenticação no client-side [TryHackMe].",
+  "icon": "flag",
+  "badge": "WRITEUP · THM",
+  "kicker": "ACERVO DE TI · CTF"
+ },
+ {
+  "slug": "vulnversity-writeup",
+  "title": "Vulnversity",
+  "hook": "Recon, upload malicioso e escalada de privilégio [TryHackMe].",
+  "icon": "flag",
+  "badge": "WRITEUP · THM",
+  "kicker": "ACERVO DE TI · CTF"
+ },
+ {
+  "slug": "FalhaCrowdStrike",
+  "title": "O Apagão da<br>CrowdStrike",
+  "hook": "Como um update derrubou o mundo — e o que aprender com isso.",
+  "icon": "bug",
+  "badge": "INCIDENTE",
+  "kicker": "ACERVO DE TI · SEGURANÇA"
+ },
+ {
+  "slug": "desenvolvimento-web-guia-pratico",
+  "title": "Dev Web na Prática<br>com PHP",
+  "hook": "Construindo aplicações de verdade, do banco ao navegador.",
+  "icon": "code",
+  "badge": "WEB DEV",
+  "kicker": "ACERVO DE TI · PROGRAMAÇÃO"
+ },
+ {
+  "slug": "tunnel-writeup",
+  "title": "Tunnel",
+  "hook": "Do recon ao root nesta máquina do Hacking Club.",
+  "icon": "flag",
+  "badge": "WRITEUP · HC",
+  "kicker": "ACERVO DE TI · CTF"
+ },
+ {
+  "slug": "git-exposed-writeup",
+  "title": "Git Exposed",
+  "hook": "Quando o .git público entrega o código-fonte inteiro.",
+  "icon": "doc",
+  "badge": "WRITEUP · HC",
+  "kicker": "ACERVO DE TI · CTF"
+ },
+ {
+  "slug": "xss-protecoes-e-falhas",
+  "title": "XSS: proteções<br>que falham",
+  "hook": "As defesas de XSS que parecem seguras — e como furá-las.",
+  "icon": "code",
+  "badge": "WEB SECURITY",
+  "kicker": "ACERVO DE TI · SEGURANÇA"
+ },
+ {
+  "slug": "sql-injection-definitivo",
+  "title": "SQL Injection<br>na prática",
+  "hook": "Da teoria à exploração da máquina Lion do Hacking Club.",
+  "icon": "db",
+  "badge": "WEB SECURITY",
+  "kicker": "ACERVO DE TI · SEGURANÇA"
+ },
+ {
+  "slug": "vibecode-riscos-seguranca",
+  "title": "Vibe Coding:<br>riscos reais",
+  "hook": "O que a IA gera de inseguro quando você só pede 'que funcione'.",
+  "icon": "bug",
+  "badge": "APPSEC",
+  "kicker": "ACERVO DE TI · SEGURANÇA"
+ },
+ {
+  "slug": "code-review-seguranca",
+  "title": "Secure Code Review",
+  "hook": "Achando falhas lendo o código — com exercícios reais e práticos.",
+  "icon": "doc",
+  "badge": "APPSEC",
+  "kicker": "ACERVO DE TI · SEGURANÇA"
+ },
+ {
+  "slug": "interface-wso2-docker-escape",
+  "title": "Interface",
+  "hook": "Do upload no WSO2 (CVE-2022-29464) ao escape de container Docker.",
+  "icon": "cube",
+  "badge": "WRITEUP · HC",
+  "kicker": "ACERVO DE TI · CTF"
+ },
+ {
+  "slug": "retro-writeup",
+  "title": "Retro",
+  "hook": "Só lógica de aplicação: do anônimo ao root, sem CVE.",
+  "icon": "key",
+  "badge": "WRITEUP · HC",
+  "kicker": "ACERVO DE TI · CTF"
+ },
+ {
+  "slug": "nasa-open-redirect",
+  "title": "Achei uma falha<br>na <b>NASA</b>",
+  "hook": "Do recon ao Hall of Fame: o open redirect no login da JPL que virou carta de reconhecimento.",
+  "icon": "foguete",
+  "badge": "CASO REAL · NASA VDP",
+  "kicker": "ACERVO DE TI · BUG BOUNTY",
+  "size": 64
+ }
+]

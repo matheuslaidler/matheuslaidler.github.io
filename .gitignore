@@ -19,3 +19,6 @@ package-lock.json
 
 # Misc
 assets/js/dist
+
+# Configuração local do Claude Code (nunca publicar)
+.claude/
