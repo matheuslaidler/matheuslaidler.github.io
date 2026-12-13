@@ -49,9 +49,20 @@
           self.clearMode();
         }
 
+        self.syncAttr();
         self.notify();
       });
+
+      this.syncAttr();
     } /* constructor() */
+
+    /* matheus: o tema original só põe o data-mode no <html> quando o visitante escolhe o
+       modo CONTRÁRIO ao do sistema. Sem ele, as regras html[data-mode='light'|'dark'] do
+       custom.css não valiam no 1º acesso (sistema claro = fundo escuro com cards brancos).
+       Aqui o atributo sempre reflete o modo que está na tela. */
+    syncAttr() {
+      document.documentElement.setAttribute(ModeToggle.MODE_ATTR, this.modeStatus);
+    }
 
     get sysDarkPrefers() {
       return window.matchMedia('(prefers-color-scheme: dark)');
@@ -135,6 +146,7 @@
         }
       }
 
+      this.syncAttr();
       this.notify();
     } /* flipMode() */
   } /* ModeToggle */

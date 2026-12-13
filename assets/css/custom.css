@@ -425,6 +425,8 @@ html[data-mode='dark'] body {
   background: linear-gradient(135deg, #0f1419 0%, #1a1f2e 100%) !important;
   background-attachment: fixed;
 }
+/* (desligado: sem seletor de tema, pintava o fundo de escuro também no modo claro;
+   e o fecha-comentário que sobrava solto anulava a regra dos cards logo abaixo)
 body {
   background: linear-gradient(135deg, #0f1419 0%, #1a1f2e 100%);
   background-attachment: fixed !important;
@@ -1217,3 +1219,92 @@ html[data-mode='light'] #projetos-list .card-title { color: #0c7d6e; }   /* leg�
   #related-posts .related-info .related-desc { color: var(--text-muted-color); }
 }
 
+
+/* ===================================================================== */
+/* VARREDURA 2026-12-13 — cada bloco abaixo é independente: apague o que */
+/* não gostar sem mexer no resto.                                         */
+/* ===================================================================== */
+
+/* --- /projetos em GRADE: capa em cima, texto embaixo, 1 a 3 colunas ---  */
+/*     (antes: card de post esticado na largura toda, ~250px de altura com  */
+/*      metade vazia, e um card colado no outro)                            */
+#projetos-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+#projetos-list > p { grid-column: 1 / -1; }
+#projetos-list .proj-card {
+  margin: 0;
+  border: 1px solid rgba(115, 255, 232, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+#projetos-list .proj-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(115, 255, 232, 0.45);
+  box-shadow: 0 0 24px rgba(115, 255, 232, 0.18);
+}
+#projetos-list .proj-card .post-preview {
+  flex-direction: column !important;
+  flex-wrap: nowrap;
+  height: 100%;
+  margin: 0;
+}
+#projetos-list .proj-card .post-preview > div { width: 100%; max-width: 100%; }
+#projetos-list .proj-thumb { flex: 0 0 auto; aspect-ratio: 1200 / 630; overflow: hidden; }
+#projetos-list .proj-thumb img { transition: transform 0.4s ease; }
+#projetos-list .proj-card:hover .proj-thumb img { transform: scale(1.04); }
+#projetos-list .proj-card .post-preview > .col-md-7 { flex: 1 1 auto; display: flex; }
+#projetos-list .card-body { padding: 0.9rem 1.1rem 1rem; width: 100%; }
+html[data-mode='light'] #projetos-list .proj-card { border-color: rgba(0, 157, 178, 0.18); }
+html[data-mode='light'] #projetos-list .proj-card:hover { border-color: rgba(0, 157, 178, 0.45); box-shadow: 0 0 20px rgba(0, 157, 178, 0.12); }
+/* etiquetas eram ciano-claro (#9fe7d8) e sumiam no card claro */
+html[data-mode='light'] #projetos-list .proj-tag {
+  color: #0c7d6e;
+  background: rgba(0, 157, 178, 0.08);
+  border-color: rgba(0, 157, 178, 0.25);
+}
+html[data-mode='light'] #projetos-list .card-title .proj-pin { color: #009db2; }
+/* linguagem/estrelas e etiquetas juntas no pé do card (antes se espalhavam na altura) */
+#projetos-list .proj-meta { align-content: flex-end; }
+/* desktop: o topbar da /projetos fica vazio (busca e breadcrumb escondidos) -> tira a faixa */
+@media (min-width: 850px) {
+  html.page-projetos #topbar-wrapper { display: none; }
+}
+/* busca e botão de tema da /projetos no tema claro (ciano-claro sumia no branco) */
+html[data-mode='light'] .projetos-filter input { border-color: rgba(0, 157, 178, 0.3); background: rgba(0, 157, 178, 0.04); }
+html[data-mode='light'] .projetos-filter input:focus { border-color: rgba(0, 157, 178, 0.7); }
+html[data-mode='light'] #projetos-mode-toggle { color: #009db2; border-color: rgba(0, 157, 178, 0.35); background: rgba(0, 157, 178, 0.06); }
+
+/* --- Toques tech discretos (não mexem no corpo do texto) --- */
+/* seleção de texto no ciano da marca */
+::selection { background: rgba(115, 255, 232, 0.28); }
+html[data-mode='light'] ::selection { background: rgba(0, 157, 178, 0.2); }
+
+/* H2 dos posts com um "#" em fonte mono, como no markdown */
+.content h2::before {
+  content: '#';
+  font-family: var(--bs-font-monospace, monospace);
+  font-weight: 400;
+  color: rgba(115, 255, 232, 0.55);
+  margin-right: 0.55rem;
+}
+html[data-mode='light'] .content h2::before { color: rgba(0, 157, 178, 0.6); }
+
+/* tags como #hashtag */
+.post-tag::before { content: '#'; opacity: 0.55; margin-right: 0.08rem; }
+
+/* datas em fonte mono (cards da home, cabeçalho do post) */
+.post-meta time,
+.post-meta em[data-ts] {
+  font-family: var(--bs-font-monospace, monospace);
+  font-size: 0.92em;
+  letter-spacing: -0.2px;
+}
+
+/* --- Tema claro: textos que eram ciano-claro e sumiam no branco --- */
+html[data-mode='light'] .post-meta,
+html[data-mode='light'] .post-meta i { color: #5f7a80; }
+html[data-mode='light'] .post-meta a { color: #00808f; }
+html[data-mode='light'] .card-title,
+html[data-mode='light'] .card-title a { color: var(--heading-color); }

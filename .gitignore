@@ -22,3 +22,5 @@ assets/js/dist
 
 # Configuração local do Claude Code (nunca publicar)
 .claude/
+_posts/2026-04-12-rce-command-injection-ssti.md
+_posts/2025-12-06-sql-injection-definitivo.md
