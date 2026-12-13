@@ -910,7 +910,7 @@ html[data-mode='dark'] ::-webkit-scrollbar-thumb:hover {
   }
 
   /* no modo leitura (painéis escondidos) o SEARCH fica GRANDE, ocupando a faixa livre */
-  html.reading-mode #topbar #breadcrumb { flex: 0 1 auto; max-width: 45%; margin-right: 1rem; }
+  html.reading-mode #topbar #breadcrumb { flex: 0 0 auto; max-width: 45%; margin-right: 1rem; } /* 0 0: a busca não espreme o "Home" (virava "Ho...") */
   html.reading-mode #topbar search { max-width: none; flex: 1 1 auto; margin-right: 1rem; }
 }
 
@@ -1314,3 +1314,25 @@ html[data-mode='light'] .post-meta i { color: #5f7a80; }
 html[data-mode='light'] .post-meta a { color: #00808f; }
 html[data-mode='light'] .card-title,
 html[data-mode='light'] .card-title a { color: var(--heading-color); }
+
+/* ===== TOPBAR COMO PAINEL (desktop) =====
+   A faixa do "Home" + busca fica na largura do conteúdo, não vai de ponta a ponta. Com a linha
+   só embaixo parecia um menu cortado dos lados (pior no modo tela cheia). Como painel arredondado,
+   com borda em volta, ela fica "inteira". */
+@media all and (min-width: 850px) {
+  #topbar-wrapper {
+    margin-top: 0.6rem;
+    border: 1px solid rgba(115, 255, 232, 0.16);
+    border-radius: 12px;
+    background: rgba(15, 20, 25, 0.45);
+  }
+  html[data-mode='dark'] #topbar-wrapper {
+    border-bottom: 2px solid rgba(115, 255, 232, 0.45);
+  }
+  html[data-mode='light'] #topbar-wrapper {
+    border-color: rgba(0, 157, 178, 0.22);
+    border-bottom: 2px solid rgba(0, 157, 178, 0.45);
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 4px 14px rgba(0, 40, 60, 0.08);
+  }
+}
