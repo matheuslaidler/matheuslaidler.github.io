@@ -19,7 +19,7 @@ title: Acervo de TI # the main title
 tagline: Compartilhamento de estudos em tecnologia # it will display as the sub-title
 
 description: >- # used by seo meta and the atom feed
-  Projeto de Divulgação Científica da Computação. Compartilhamento de estudos em tecnologia e segurança da informação.
+  Blog de Matheus Laidler sobre segurança da informação, bug bounty e hacking ético: casos reais, writeups de CTF e guias didáticos em português.
 
 # Fill in the protocol & hostname for your site.
 # e.g. 'https://username.github.io', note that it does not end with a '/'.

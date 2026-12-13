@@ -1,7 +1,7 @@
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f7">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1b1e">
+  <!-- barra do navegador no celular com a cor do menu superior (que é escuro nos dois temas) -->
+  <meta name="theme-color" content="#0f1419">
 
   <!-- Modo leitura é OPCIONAL (OFF por padrão): a visão normal (com sidebar + painel) é o padrão. -->
   <!-- Só liga se o usuário ativou o botão antes. Restaura antes do paint (evita flash). -->
@@ -11,6 +11,34 @@
         if (localStorage.getItem('reading-mode') === 'true') {
           document.documentElement.classList.add('reading-mode');
         }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Idioma lembrado: quem escolheu a bandeira EN volta direto na versão traduzida na próxima visita.
+       Só redireciona na primeira página de cada aba (botão Voltar nunca fica preso) e nunca na própria tradução.
+       Volta pro português: bandeira PT (?lang=pt) ou o "ver original" do Google (chega vindo de *.translate.goog). -->
+  <script>
+    (function () {
+      try {
+        var h = location.hostname;
+        if (/\.translate\.goog$/.test(h) || h === 'localhost' || /^[\d.]+$/.test(h)) return;
+        var p = new URLSearchParams(location.search);
+        var deTraducao = /\.translate\.goog$/.test((document.referrer.split('/')[2] || ''));
+        if (p.get('lang') === 'pt' || deTraducao) {
+          localStorage.removeItem('idioma');
+          if (p.has('lang')) {
+            p.delete('lang');
+            var s = p.toString();
+            history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
+          }
+          return;
+        }
+        if (localStorage.getItem('idioma') !== 'en' || sessionStorage.getItem('idioma-aba')) return;
+        sessionStorage.setItem('idioma-aba', '1');
+        var proxy = h.replace(/-/g, '--').replace(/\./g, '-') + '.translate.goog';
+        location.replace('https://' + proxy + location.pathname + (location.search ? location.search + '&' : '?') +
+          '_x_tr_sl=pt&_x_tr_tl=en&_x_tr_hl=en' + location.hash);
       } catch (e) {}
     })();
   </script>

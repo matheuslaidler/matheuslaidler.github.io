@@ -1148,6 +1148,12 @@ html[data-mode='light'] #projetos-list .card-title { color: #0c7d6e; }   /* leg�
   html.page-projetos .projetos-title { display: none; }  /* mobile já mostra "Projetos" no topbar */
 }
 
+/* menu de idioma: bandeira EN = esta página traduzida pelo Google; abaixo, os posts em inglês no Medium */
+#cssmenu .idioma-link { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; }
+#cssmenu .idioma-link .idioma { margin-top: 0; top: 0; }
+#cssmenu .idioma-medium .fa-medium { font-size: 1.35rem; }
+#cssmenu .idioma-medium .fa-external-link-alt { opacity: 0.65; }
+
 /* logo do menu NÃO deve ter o efeito de hover dos botões */
 #cssmenu table a,
 #cssmenu table a:hover,

@@ -27,7 +27,7 @@ layout: compress
      <tr>  
       <td>
         <a href="/" title="matheuslaidler" target="_parent"> <!--   width="75%" top="1.285vh" left="15vh" align-self="left" border="0"  -->
-				  <img class="logotipo" src="{{ "/assets/img/menu/matheuslaidler.gif" | absURL }}"/></a>
+				  <img class="logotipo" src="{{ "/assets/img/menu/matheuslaidler.gif" | relative_url }}" alt="matheuslaidler"/></a>
       </td> 
       </tbody>
     </table> 
@@ -37,7 +37,7 @@ layout: compress
     <span class="bar"></span>
   </div>
   <ul>
-    <li class="{% unless page.layout == 'projetos' %}active{% endunless %}"><a href="{{ '/' | relative_url }}" target="_parent">Acervo</a></li>
+    <li class="{% unless page.layout == 'projetos' %}active{% endunless %}"><a href="{{ '/' | relative_url }}" target="_parent" translate="no">Acervo</a></li>
     <li class="{% if page.layout == 'projetos' %}active{% endif %}"><a href="{{ '/projetos/' | relative_url }}" target="_parent">Projetos</a></li>
     <li><a href="https://matheuslaidler.github.io/cryptool/" target="_parent">Cryptool</a></li>
     <li class="has-sub">
@@ -60,16 +60,81 @@ layout: compress
     </li>
       <li class="has-sub">
         <a href="#" data-toggle="dropdown" target="_parent">
-          <img class="idioma" src="{{ site.baseurl }}/assets/img/btns/portuguese.png" title="portuguese"/></a> <!-- {{ "images/btns/portuguese.png" | absURL }} -->
+          <img class="idioma" id="idioma-atual" src="{{ site.baseurl }}/assets/img/btns/portuguese.png" title="Português (este blog)" alt="Português"/></a>
           <ul>
             <li>
-              <a href="https://medium.com/@matheuslaidler" target="_blank">
-                <img class="idioma" src="{{ site.baseurl }}/assets/img/btns/english.png" title="english"/></a>
+              <!-- href montado pelo script abaixo. No blog: esta mesma página traduzida pelo Google.
+                   Na página traduzida, a bandeira vira PT e volta pro original. -->
+              <a class="idioma-link" id="traduzir-en" href="https://matheuslaidler-github-io.translate.goog/?_x_tr_sl=pt&_x_tr_tl=en&_x_tr_hl=en" title="Read this page in English (Google Translate)">
+                <img class="idioma" src="{{ site.baseurl }}/assets/img/btns/english.png" alt="English"/></a>
+            </li>
+            <li>
+              <a class="idioma-link idioma-medium" href="https://medium.com/@matheuslaidler" target="_blank" rel="noopener" title="Posts em inglês, no Medium">
+                <i class="fab fa-medium" aria-hidden="true"></i><i class="fas fa-external-link-alt fa-xs" aria-hidden="true"></i><span class="visually-hidden">Medium</span></a>
             </li>
           </ul>
       </li>
   </nav>
 <!-- fim do menu de matheus laidler -->
+<script>
+  /* Idioma. Bandeira EN: abre ESTA página traduzida pelo Google (proxy translate.goog: grátis, sem chave;
+     não traduz <pre>/<code>) e guarda a escolha (o head.html redireciona nas próximas visitas).
+     Na página traduzida: a bandeira do topo vira EN e a do menu vira PT (volta pro original);
+     os rótulos com data-en recebem o texto certo (o Google errava: "Sobre" virava "ON");
+     e os links criados por script (sumário, busca), que o Google não converte, continuam na tradução. */
+  document.addEventListener('DOMContentLoaded', function () {
+    var h = location.hostname, traduzido = /\.translate\.goog$/.test(h);
+    var q = '_x_tr_sl=pt&_x_tr_tl=en&_x_tr_hl=en';
+    var en = document.getElementById('traduzir-en');
+    if (!traduzido) {
+      if (en) {
+        var proxy = h.replace(/-/g, '--').replace(/\./g, '-') + '.translate.goog';
+        en.href = 'https://' + proxy + location.pathname + (location.search ? location.search + '&' : '?') + q + location.hash;
+        en.addEventListener('click', function () {
+          try { localStorage.setItem('idioma', 'en'); sessionStorage.setItem('idioma-aba', '1'); } catch (e) {}
+        });
+      }
+      return;
+    }
+
+    var site = '{{ site.url }}', host = site.replace(/^https?:\/\//, '');
+    var atual = document.getElementById('idioma-atual');
+    if (atual) {
+      atual.src = '{{ site.baseurl }}/assets/img/btns/english.png';
+      atual.alt = 'English'; atual.title = 'English (Google Translate)';
+    }
+    if (en) {
+      var resto = location.search.replace(/^\?/, '').split('&').filter(function (kv) {
+        return kv && !/^_x_tr_/.test(kv) && !/^lang=/.test(kv);
+      });
+      resto.push('lang=pt');
+      en.href = site + location.pathname + '?' + resto.join('&') + location.hash;
+      en.title = 'Ler o original em português';
+      en.setAttribute('data-original', '');
+      var img = en.querySelector('img');
+      if (img) { img.src = '{{ site.baseurl }}/assets/img/btns/portuguese.png'; img.alt = 'Português'; }
+    }
+
+    document.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.getAttribute('data-en'); });
+
+    function manterTraduzido(ev) {
+      var a = ev.target.closest && ev.target.closest('a[href]');
+      if (!a || a.hasAttribute('data-original')) return;
+      var u;
+      try { u = new URL(a.href); } catch (e) { return; }
+      if (u.hostname !== host) return;
+      if (u.pathname === location.pathname && u.hash) {
+        a.href = location.href.split('#')[0] + u.hash; /* âncora na mesma página: só rola */
+      } else {
+        var s = u.search.replace(/^\?/, '');
+        a.href = 'https://' + h + u.pathname + '?' + (s ? s + '&' : '') + q + u.hash;
+      }
+    }
+    ['mousedown', 'touchstart', 'keydown', 'click', 'auxclick'].forEach(function (t) {
+      document.addEventListener(t, manterTraduzido, true);
+    });
+  });
+</script>
 
     {% include sidebar.html lang=lang %}
 
