@@ -371,6 +371,21 @@ pre code {
   color: inherit;
 }
 
+/* Tema claro: o branco acima é do tema escuro. Bloco sem cor de sintaxe
+   (```text, ``` sem linguagem, saída de terminal) ficava branco no fundo claro.
+   O :not(.highlighter-rouge) mantém o ciano do `código inline`. */
+html[data-mode='light'] pre,
+html[data-mode='light'] code:not(.highlighter-rouge) {
+  color: var(--code-color, #3a3a3a);
+}
+
+@media (prefers-color-scheme: light) {
+  html:not([data-mode]) pre,
+  html:not([data-mode]) code:not(.highlighter-rouge) {
+    color: var(--code-color, #3a3a3a);
+  }
+}
+
 /* ===== HEADINGS ===== */
 
 h1:hover, h2:hover, h3:hover, h4:hover, h5:hover, h6:hover {
